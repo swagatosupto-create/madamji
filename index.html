@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Madam Ji ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html,body{
+    margin:0;
+    padding:0;
+    height:100%;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    animation:zoom 20s infinite alternate;
+}
+@keyframes zoom{
+    from{transform:scale(1);}
+    to{transform:scale(1.07);}
+}
+
+/* Candle glow */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle,rgba(255,180,120,.3),transparent 60%);
+    animation:candle 4s infinite alternate;
+    pointer-events:none;
+}
+@keyframes candle{
+    from{opacity:.4;}
+    to{opacity:.8;}
+}
+
+/* Pages */
+.page{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    transition:opacity 1.5s;
+}
+.hidden{opacity:0;pointer-events:none}
+
+/* Backgrounds */
+.bg1{background:linear-gradient(135deg,#ff4e8a,#ff99cc);}
+.bg2{background:linear-gradient(135deg,#ff758c,#ff7eb3);}
+.bg3{background:radial-gradient(circle,#000,#300);}
+.bg4{background:linear-gradient(135deg,#ff512f,#dd2476);}
+.bg5{background:linear-gradient(135deg,#42275a,#734b6d);}
+.bg6{background:black}
+
+/* Heart beat */
+@keyframes beat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+}
+@keyframes heartbeat{
+    0%{transform:scale(1);}
+    30%{transform:scale(1.02);}
+    60%{transform:scale(1);}
+    100%{transform:scale(1.015);}
+}
+.heartbeat{animation:heartbeat 1.2s infinite}
+
+/* Buttons */
+button{
+    padding:12px 26px;
+    border:none;
+    border-radius:30px;
+    margin:10px;
+    font-size:1em;
+    cursor:pointer;
+}
+.yes{background:#ff1493;color:white}
+.no{background:white;color:#ff1493}
+
+/* Petals */
+.petal{
+    position:fixed;
+    top:-10%;
+    font-size:22px;
+    animation:fall linear infinite;
+    opacity:.8;
+}
+@keyframes fall{
+    to{transform:translateY(120vh) rotate(360deg);}
+}
+
+/* Photo heart */
+.photoHeart{
+    width:160px;
+    height:160px;
+    background:#ff3366;
+    transform:rotate(-45deg);
+    animation:beat 1.3s infinite;
+    position:relative;
+}
+.photoHeart::before,.photoHeart::after{
+    content:"";
+    position:absolute;
+    width:160px;
+    height:160px;
+    background:#ff3366;
+    border-radius:50%;
+}
+.photoHeart::before{top:-80px;left:0}
+.photoHeart::after{left:80px;top:0}
+.photoHeart img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    position:absolute;
+    top:20px;
+    left:20px;
+    transform:rotate(45deg);
+    object-fit:cover;
+}
+
+/* Sticker */
+.sticker{
+    width:120px;
+    animation:float 3s infinite ease-in-out;
+}
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🌸 PETALS -->
+<script>
+for(let i=0;i<20;i++){
+    let p=document.createElement("div");
+    p.className="petal";
+    p.innerHTML="🌸";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=6+Math.random()*6+"s";
+    document.body.appendChild(p);
+}
+</script>
+
+<!-- PAGE 1 -->
+<div class="page bg1" id="page1">
+    <h1>Madam Ji ❤️</h1>
+    <div style="font-size:90px;animation:beat 1.2s infinite">❤️</div>
+    <p>
+        ১৪ই ফেব্রুয়ারি শুধু একটি দিন নয়…<br>
+        এটা আমার অনুভূতির নাম।<br><br>
+        আপনি কি আমার ভালোবাসা গ্রহণ করবেন? 💞
+    </p>
+    <button class="yes" onclick="goPage(2)">YES 💘</button>
+    <button class="no" onclick="alert('একবার আর ভাবুন Madam Ji 💖')">NO 💔</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page bg2 hidden" id="page2">
+    <img class="sticker" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <p>
+        Madam Ji ❤️<br><br>
+        ভালোবাসা মানে সারাজীবন ধরে<br>
+        কাউকে নিজের করে চাওয়া।<br><br>
+        — Swagat
+    </p>
+    <button onclick="goPage(3)">Next 💖</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page bg3 hidden" id="page3">
+    <canvas id="fireworks"></canvas>
+    <div class="photoHeart">
+        <img src="madamji.jpg">
+    </div>
+    <button onclick="goPage(4)">Next ❤️</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page bg4 hidden" id="page4">
+    <h1>Valentine Countdown 💕</h1>
+    <h2 id="countdown"></h2>
+    <button onclick="goPage(5)">Next 💞</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page bg5 hidden" id="page5">
+    <p>
+        Madam Ji ❤️<br><br>
+        আমি আপনাকে এতটাই ভালোবাসি যে<br>
+        এই পৃথিবীতে কেউ আপনাকে<br>
+        আমার মতো করে ভালোবাসতে পারবে না।<br><br>
+        আমার প্রতিটা হৃদস্পন্দনে শুধু আপনি।
+    </p>
+    <button onclick="goPage(6)">Forever 💖</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page bg6 hidden heartbeat" id="page6">
+    <canvas id="loveCanvas"></canvas>
+</div>
+
+<script>
+// MUSIC START
+const audio=document.getElementById("bgMusic");
+const AudioContext=window.AudioContext||window.webkitAudioContext;
+const audioCtx=new AudioContext();
+const source=audioCtx.createMediaElementSource(audio);
+const analyser=audioCtx.createAnalyser();
+source.connect(analyser);
+analyser.connect(audioCtx.destination);
+analyser.fftSize=256;
+const dataArray=new Uint8Array(analyser.frequencyBinCount);
+
+document.body.addEventListener("click",()=>{
+    audio.play();
+    audioCtx.resume();
+},{once:true});
+
+function getBeat(){
+    analyser.getByteFrequencyData(dataArray);
+    let sum=0;
+    dataArray.forEach(v=>sum+=v);
+    return sum/dataArray.length;
+}
+
+// PAGE SWITCH
+function goPage(n){
+    document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+    const page=document.getElementById("page"+n);
+    page.classList.remove("hidden");
+    if(n===3) startFireworks();
+    if(n===4) startCountdown();
+    if(n===6) drawLove();
+}
+
+// FIREWORKS
+function startFireworks(){
+    const c=document.getElementById("fireworks");
+    const ctx=c.getContext("2d");
+    c.width=innerWidth;c.height=innerHeight;
+    setInterval(()=>{
+        let x=Math.random()*c.width;
+        let y=Math.random()*c.height/2;
+        for(let i=0;i<40;i++){
+            ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+            ctx.fillRect(x+Math.random()*40,y+Math.random()*40,2,2);
+        }
+    },500);
+}
+
+// COUNTDOWN
+function startCountdown(){
+    setInterval(()=>{
+        const v=new Date("Feb 14, 2026 00:00:00").getTime();
+        const now=new Date().getTime();
+        const d=v-now;
+        document.getElementById("countdown").innerHTML=
+            Math.floor(d/86400000)+" Days "+
+            Math.floor(d/3600000)%24+" H "+
+            Math.floor(d/60000)%60+" M "+
+            Math.floor(d/1000)%60+" S";
+    },1000);
+}
+
+// NYLON LOVE
+function drawLove(){
+    const c=document.getElementById("loveCanvas");
+    const ctx=c.getContext("2d");
+    c.width=innerWidth;c.height=innerHeight;
+    let dots=[];
+    for(let i=0;i<220;i++){
+        dots.push({t:Math.random()*Math.PI*2,x:Math.random()*c.width,y:Math.random()*c.height});
+    }
+    function animate(){
+        ctx.clearRect(0,0,c.width,c.height);
+        const beat=getBeat()/180;
+        dots.forEach(d=>{
+            const hx=16*Math.pow(Math.sin(d.t),3);
+            const hy=-(13*Math.cos(d.t)-5*Math.cos(2*d.t)-2*Math.cos(3*d.t)-Math.cos(4*d.t));
+            d.x+=((c.width/2+hx*20)-d.x)*(0.02+beat*0.04);
+            d.y+=((c.height/2+hy*20)-d.y)*(0.02+beat*0.04);
+            ctx.beginPath();
+            ctx.arc(d.x,d.y,2+beat*3,0,Math.PI*2);
+            ctx.fillStyle=`hsl(${(d.t*200+beat*300)%360},100%,70%)`;
+            ctx.fill();
+        });
+        requestAnimationFrame(animate);
+    }
+    animate();
+}
+</script>
+
+</body>
+</html>
